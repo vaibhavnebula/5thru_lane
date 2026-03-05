@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:theme="@style/ThemeOverlay.F5thruUpshell.FullscreenContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/fullscreenBackgroundColor"
+    tools:context="com.a5thru.a5thrupaymentapp.WebVideoFeedActivity">
+
+
+    <WebView
+        android:id="@+id/fullscreen_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible"
+        android:keepScreenOn="true"/>
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/settingsLayout"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:layout_width="fill_parent"
+        android:visibility="gone"
+        android:layout_height="fill_parent" >
+
+        <ImageView
+            android:id="@+id/settingsBGImageView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitXY"
+            android:src="@mipmap/background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/beforeLogoGuideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.05" />
+
+        <TextView
+            android:id="@+id/settingsHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/beforeLogoGuideline"
+            android:layout_margin="1dp"
+            android:fontFamily="@font/montserrat_bold"
+            android:textSize="42sp"
+            android:gravity="center"
+            android:text="Settings"
+            android:textColor="#fff" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/middleGuideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.4" />
+
+        <Button
+            android:id="@+id/secCameraButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp"
+            android:background="@drawable/rounded_shape"
+            android:textColor="#3b3535"
+            android:text="Switch Camera"
+            android:visibility="gone"
+            android:fontFamily="@font/montserrat_bold"
+            android:textSize="21sp"
+            android:layout_marginTop="20dp"
+            android:drawablePadding="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/middleGuideline"
+            />
+
+        <Button
+            android:id="@+id/logoutButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp"
+            android:background="@drawable/rounded_shape"
+            android:textColor="#3b3535"
+            android:text="Logout"
+            android:fontFamily="@font/montserrat_bold"
+            android:textSize="21sp"
+            android:layout_marginTop="20dp"
+            android:drawablePadding="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/secCameraButton"
+            />
+
+        <Button
+            android:id="@+id/dismissButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+            android:paddingBottom="10dp"
+            android:paddingTop="10dp"
+            android:background="@drawable/rounded_shape"
+            android:textColor="#3b3535"
+            android:text="Dismiss"
+            android:fontFamily="@font/montserrat_bold"
+            android:textSize="21sp"
+            android:layout_marginTop="20dp"
+            android:drawablePadding="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/logoutButton"
+            />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+
+    <!-- This FrameLayout insets its children based on system windows using
+         android:fitsSystemWindows. -->
+    <FrameLayout android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
+
+        <LinearLayout android:id="@+id/fullscreen_content_controls"
+            style="@style/Widget.Theme.F5thruUpshell.ButtonBar.Fullscreen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:orientation="horizontal"
+            tools:ignore="UselessParent">
+
+            <Button android:id="@+id/dummy_button"
+                style="?android:attr/buttonBarButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>

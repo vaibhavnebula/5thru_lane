@@ -1,0 +1,150 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 28
+    defaultConfig {
+        applicationId "com.d5thru.d5thru"
+        minSdkVersion 23
+        targetSdkVersion 28
+        versionCode 4
+        versionName "1.2"
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        ndk {
+            // Fixed: 'arme64-v8a' → 'arm64-v8a'
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
+    }
+    dataBinding {
+        enabled = true
+    }
+
+    flavorDimensions "window"
+    productFlavors {
+        payment {
+            dimension "window"
+            applicationIdSuffix ".order"
+            versionNameSuffix "-order"
+            resValue "string", "app_name", "5Thru Payments"
+        }
+
+        upsell {
+            dimension "window"
+            applicationIdSuffix ".lpr"
+            versionNameSuffix "-lpr"
+            resValue "string", "app_name", "5Thru LPR"
+        }
+
+        lane {
+            dimension "window"
+            applicationIdSuffix ".lane"
+            versionNameSuffix "-lane"
+            resValue "string", "app_name", "5thru Lane"
+        }
+    }
+
+    sourceSets {
+        upsell {
+            manifest.srcFile "upsell/AndroidManifest.xml"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+ext.retrofitVersion = '2.5.+'
+ext.butterKnifeVersion = '10.2.3'
+
+// Root repositories block - moved here from allprojects (best practice for AGP 7.0+)
+// If you're using an older Gradle plugin, keep the allprojects block below instead
+repositories {
+    google()
+    mavenCentral()
+    maven { url 'https://jitpack.io' }  // Fixed: removed trailing spaces
+}
+
+// Keep this only if your Gradle/AGP version requires allprojects
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }  // Fixed: removed trailing spaces
+        // jcenter()  // Removed: deprecated and shut down
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    // Support libraries (keep if not migrating to AndroidX yet)
+    // implementation 'com.android.support:appcompat-v7:28.0.0'
+    // implementation 'com.android.support:support-v4:28.0.0'
+
+    implementation 'com.android.support.constraint:constraint-layout:2.0.4'
+    implementation project(':pedrovlc')
+
+    // ✅ Fixed: CustomEditText via JitPack (use commit hash if you need exact 1.0.4)
+//    implementation 'com.github.Rajagopalr3:CustomEditText:6f095021b5'
+    // OR for exact old version:
+    // implementation 'com.github.Rajagopalr3:CustomEditText:6f095021b5'
+
+    implementation 'com.google.android.material:material:1.4.0'
+
+    implementation 'com.github.medyo:fancybuttons:1.9.0'
+
+    implementation 'com.google.code.gson:gson:2.8.5'
+    implementation "com.squareup.retrofit2:retrofit:${retrofitVersion}"
+    implementation 'com.squareup.retrofit2:converter-gson:2.3.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
+
+    implementation "com.jakewharton:butterknife:${butterKnifeVersion}"
+    annotationProcessor "com.jakewharton:butterknife-compiler:${butterKnifeVersion}"
+
+    implementation 'net.yslibrary.keyboardvisibilityevent:keyboardvisibilityevent:2.2.1'
+    implementation 'com.github.ybq:Android-SpinKit:1.2.0'
+    implementation 'com.airbnb.android:lottie:2.7.0'
+
+    paymentCompileOnly files('external-libs/AMP/SDK6500.jar')
+
+    implementation 'com.github.theiosdevguy:webrtcpeer-android:d268c13'
+    // compile('fi.vtt.nubomedia:jsonrpc-ws-android:1.1.0@aar') { transitive=true }
+    // compile 'fi.vtt.nubomedia:webrtcpeer-android:1.1.0'
+    implementation 'fi.vtt.nubomedia:kurento-room-client-android:1.1.2'
+    // implementation 'com.github.adray:kurento-room-client-android:master-SNAPSHOT'
+    // implementation 'com.github.NaikSoftware:StompProtocolAndroid:1.6.4'
+    // implementation 'org.java-websocket:Java-WebSocket:1.3.6'
+
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.11'
+    implementation 'com.microsoft.signalr:signalr:6.0.2'
+
+    implementation 'io.github.jdpxiaoming:ijkplayer-view:0.0.26'
+    implementation 'io.github.jdpxiaoming:ijkplayer-java:0.0.26'
+    implementation 'io.github.jdpxiaoming:ijkplayer-armv7a:0.0.26'
+    implementation 'io.github.jdpxiaoming:ijkplayer-arm64:0.0.26'
+
+    testImplementation 'junit:junit:4.12'
+    androidTestImplementation 'com.android.support.test:runner:1.0.2'
+    androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
+
+    testImplementation 'junit:junit:4.13.2'  // Updated version
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    androidTestImplementation 'androidx.test:core:1.5.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+
+}

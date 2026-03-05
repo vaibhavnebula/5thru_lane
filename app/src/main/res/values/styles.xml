@@ -1,0 +1,60 @@
+<resources>
+
+    <!-- ✅ Base application theme - CHANGED to MaterialComponents -->
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+
+        <!-- ✅ Ensure Material Components attributes work -->
+        <item name="textInputStyle">@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox</item>
+        <item name="materialButtonStyle">@style/Widget.MaterialComponents.Button</item>
+    </style>
+
+    <!-- ✅ Fullscreen theme - now extends MaterialComponents AppTheme -->
+    <style name="FullscreenTheme" parent="AppTheme">
+        <item name="android:actionBarStyle">@style/FullscreenActionBarStyle</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="metaButtonBarStyle">?android:attr/buttonBarStyle</item>
+        <item name="metaButtonBarButtonStyle">?android:attr/buttonBarButtonStyle</item>
+    </style>
+
+    <!-- ✅ ActionBar style - updated parent for Material compatibility -->
+    <style name="FullscreenActionBarStyle" parent="Widget.MaterialComponents.ActionBar.Primary">
+        <item name="android:background">@color/colorAccent</item>
+    </style>
+
+    <!-- Keep existing overlay theme (no changes needed) -->
+    <style name="ThemeOverlay.F5thruUpshell.FullscreenContainer" parent="">
+        <item name="fullscreenBackgroundColor">@color/light_blue_600</item>
+        <item name="fullscreenTextColor">@color/light_blue_A200</item>
+    </style>
+
+    <!-- Keep existing button bar style (no changes needed) -->
+    <style name="Widget.Theme.F5thruUpshell.ButtonBar.Fullscreen" parent="">
+        <item name="android:buttonBarStyle">?android:attr/buttonBarStyle</item>
+    </style>
+
+    <!-- Keep existing fullscreen theme (no changes needed) -->
+    <style name="Theme.F5thruUpshell.Fullscreen" parent="">
+        <item name="android:actionBarStyle">@style/Widget.Theme.F5thruUpshell.ActionBar.Fullscreen</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:windowBackground">@null</item>
+    </style>
+
+    <!-- Keep existing ActionBar fullscreen style (no changes needed) -->
+    <style name="Widget.Theme.F5thruUpshell.ActionBar.Fullscreen" parent="Widget.AppCompat.ActionBar">
+    </style>
+    <!-- ✅ Add this new style for rounded TextInputLayout corners -->
+    <style name="RoundedTextInputLayout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearanceOverlay">@style/RoundedShapeAppearance</item>
+    </style>
+
+    <style name="RoundedShapeAppearance" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+</resources>

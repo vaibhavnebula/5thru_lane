@@ -1,0 +1,18 @@
+<resources>
+    <string name="dummy_button">Dummy Button</string>
+    <string name="dummy_content">DUMMY\nCONTENT</string>
+
+    <string name="title_activity_video_feed">VideoFeedActivity</string>
+
+    <string name="title_activity_launch">LaunchActivity</string>
+
+    <string name="title_activity_login">LoginActivity</string>
+
+    <string name="title_activity_outlet_selection">OutletSelectionActivity</string>
+
+    <string name="title_activity_terminal_selection">TerminalSelectionActivity</string>
+
+    <string name="title_activity_lane_selection">LaneSelectionActivity</string>
+
+    <string name="title_activity_analytics">ActivityAnalytics</string>
+</resources>

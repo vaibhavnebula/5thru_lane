@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#222B45"
+    android:id="@+id/rootView"
+    tools:context="com.a5thru.a5thrupaymentapp.LoginActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/fullscreen_content"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:focusableInTouchMode="true">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/beforeLogoGuideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.1" />
+
+<!--        <ImageView-->
+<!--            android:id="@+id/backgroundImageView"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="0dp"-->
+<!--            android:contentDescription="@string/app_name"-->
+<!--            android:scaleType="fitXY"-->
+<!--            android:src="@mipmap/background"-->
+<!--            app:layout_constraintBottom_toBottomOf="parent"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent" />-->
+
+        <ImageView
+            android:id="@+id/statusTextView"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:src="@drawable/logo"
+            android:adjustViewBounds="true"
+            android:textColor="#fff"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_default="percent"
+            app:layout_constraintHeight_percent=".2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/beforeLogoGuideline"
+            app:layout_constraintWidth_default="percent"
+            android:scaleType="fitCenter"
+            android:contentDescription="a" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/afterLogoGuideline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.4" />
+
+        <!--  Username Field: Using shapeAppearanceOverlay instead of boxCornerRadius -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/usernameInputLayout"
+            style="@style/RoundedTextInputLayout"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:hint="Username"
+            app:hintTextColor="#FFFFFF"
+            android:textColorHint="#AAB2C0"
+            app:boxStrokeColor="#ffffff"
+            app:boxBackgroundColor="#FFFFFF"
+            app:endIconMode="clear_text"
+            app:endIconTint="#fff"
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/afterLogoGuideline">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/usernameEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textEmailAddress"
+                android:fontFamily="@font/montserrat_bold"
+                android:textSize="17sp"
+                android:textColor="#000000"
+                android:text=""
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!--  Password Field: Using shapeAppearanceOverlay instead of boxCornerRadius -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/passwordInputLayout"
+            style="@style/RoundedTextInputLayout"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:hint="Password"
+            app:hintTextColor="#FFFFFF"
+            android:textColorHint="#AAB2C0"
+            app:boxStrokeColor="#ffffff"
+            app:boxBackgroundColor="#FFFFFF"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#fff"
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/usernameInputLayout"
+            android:layout_marginTop="20dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/passwordEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:imeOptions="flagNoExtractUi"
+                android:inputType="textPassword"
+                android:fontFamily="@font/montserrat_bold"
+                android:textSize="17sp"
+                android:textColor="#000000"
+                android:text=""
+                android:maxLines="1"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Login Button (unchanged) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/loginButton"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+
+            app:layout_constraintWidth_default="percent"
+            app:layout_constraintWidth_percent=".6"
+
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+
+            app:backgroundTint="#CFFF2F"
+            app:cornerRadius="30dp"
+
+            android:text="SIGN IN"
+            android:textColor="#000000"
+            android:textSize="21sp"
+            android:fontFamily="@font/montserrat_bold"
+
+            android:layout_marginTop="20dp"
+            android:drawablePadding="20dp"
+
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/passwordInputLayout" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Controls overlay (unchanged) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:fitsSystemWindows="true">
+
+        <LinearLayout
+            android:id="@+id/fullscreen_content_controls"
+            style="?metaButtonBarStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:background="@color/black_overlay"
+            android:orientation="horizontal"
+            tools:ignore="UselessParent">
+
+            <Button
+                android:id="@+id/dummy_button"
+                style="?metaButtonBarButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/dummy_button" />
+
+        </LinearLayout>
+    </FrameLayout>
+
+</FrameLayout>
